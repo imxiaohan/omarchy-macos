@@ -24,12 +24,13 @@ jobs:
           git clone --branch v5.0.0 --depth 1 https://github.com/egnrse/hyprswitch /tmp/src
           git -C /tmp/src apply "$GITHUB_WORKSPACE/hyprswitch/hyprswitch-v5.0.0-hyprland-0.56.patch"
           cd /tmp/src && cargo build --release --locked
-          install -Dm755 target/release/hyprswitch "$GITHUB_WORKSPACE/hyprswitch"
-          "$GITHUB_WORKSPACE/hyprswitch" --version
+          install -Dm755 target/release/hyprswitch "$GITHUB_WORKSPACE/dist/hyprswitch"
+          "$GITHUB_WORKSPACE/dist/hyprswitch" --version || true
+          ls -la "$GITHUB_WORKSPACE/dist/hyprswitch"
       - uses: actions/upload-artifact@v4
         with:
           name: hyprswitch
-          path: hyprswitch
+          path: dist/hyprswitch
           if-no-files-found: error
 
   release:

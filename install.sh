@@ -136,7 +136,7 @@ if (( DO_BINARY )); then
   fi
   AFTER=$(md5sum "$BIN" | cut -d' ' -f1)
   [[ $BEFORE == "$AFTER" ]] || BINARY_CHANGED=1
-  say "binary: $BIN ($("$BIN" --version 2>/dev/null || echo hyprswitch))"
+  say "binary: $BIN ($(du -h "$BIN" | cut -f1), md5 $(md5sum "$BIN" | cut -c1-8))"
 fi
 [[ -x $BIN ]] || die "$BIN is missing -- run without --no-binary, or with --build"
 
