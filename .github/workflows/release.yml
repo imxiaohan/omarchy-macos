@@ -1,0 +1,46 @@
+# Builds the patched hyprswitch on Arch (same glibc/toolchain as Omarchy users)
+# and attaches it to a GitHub Release. Push a tag (v*) to trigger.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed git rust cargo pkgconf gtk4 gtk4-layer-shell
+      - uses: actions/checkout@v4
+      - name: Build patched hyprswitch 5.0.0
+        run: |
+          git clone --branch v5.0.0 --depth 1 https://github.com/egnrse/hyprswitch /tmp/src
+          git -C /tmp/src apply "$GITHUB_WORKSPACE/hyprswitch/hyprswitch-v5.0.0-hyprland-0.56.patch"
+          cd /tmp/src && cargo build --release --locked
+          install -Dm755 target/release/hyprswitch "$GITHUB_WORKSPACE/hyprswitch"
+          "$GITHUB_WORKSPACE/hyprswitch" --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyprswitch
+          path: hyprswitch
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hyprswitch
+      - name: Attach to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: hyprswitch

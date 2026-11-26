@@ -1,0 +1,89 @@
+/* hyprswitch window switcher — macOS Cmd+Tab style, tinted with the Omarchy
+ * "Ethereal" palette (accent #7d82d9, background #060B1E, foreground #ffcead).
+ * Loaded by `hyprswitch init --custom-css ...` (started by the super-tab-switcher
+ * Hyprland module, ~/.config/hypr/super-tab-switcher.lua);
+ * it is appended after hyprswitch's own defaults.css / windows.css, so it wins.
+ *
+ * Widget structure (GTK4):
+ *   GtkApplicationWindow
+ *   └─ box.window.monitor.background   ← the bar, one per monitor
+ *      └─ FlowBox  → overlay.workspace  ← one (flat) workspace
+ *            └─ Fixed  → overlay.client  ← one tile per window (Box: icon, then title)
+ * The bar node carries BOTH classes "window" and "monitor", so a `.monitor`
+ * rule with a background would override `.window` (same specificity, later
+ * wins). Style the bar via `.window.monitor` and keep `.monitor` rules bg-free. */
+
+:root {
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color-active: #7d82d9;
+    --bg-color: rgba(6, 11, 30, 0.8);
+    --bg-color-hover: rgba(255, 255, 255, 0.1);
+    --border-radius: 16px;
+    --border-size: 2px;
+}
+
+/* The bar: one rounded, translucent capsule (Hyprland blurs the layer). */
+.window.monitor {
+    padding: 10px 12px;
+    border-radius: 22px;
+    background-color: rgba(6, 11, 30, 0.8);
+    border: 1px solid rgba(125, 130, 217, 0.28);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    color: #c9b8a6;
+}
+
+/* Cancel hyprswitch's hover/active recolouring of the whole bar. */
+.window.monitor:hover,
+.window.monitor.monitor_active {
+    background-color: rgba(6, 11, 30, 0.8);
+    border: 1px solid rgba(125, 130, 217, 0.28);
+}
+
+/* The (flat) workspace container: invisible, no frame or label. */
+.workspace {
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+.workspace:hover,
+.workspace_active,
+.workspace_special {
+    background-color: transparent;
+    border: none;
+}
+
+/* Each window tile. */
+.client {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(201, 184, 166, 0.85);
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.client:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Selected window: accent ring + tinted tile, like macOS. */
+.client_active {
+    background-color: rgba(125, 130, 217, 0.24);
+    border: 2px solid #7d82d9;
+    color: #ffcead;
+}
+
+.client-image {
+    margin: 8px 4px 0 4px;
+}
+
+/* Windows filtered out by -w / -s / -m. */
+.monochrome {
+    filter: grayscale(100%) brightness(0.55);
+    opacity: 0.55;
+}
