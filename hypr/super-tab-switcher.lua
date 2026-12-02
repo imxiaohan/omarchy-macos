@@ -40,7 +40,8 @@ end
 -- Daemon: draws the strip and owns the selection. Started once per session.
 o.launch_on_start(HYPRSWITCH .. " init --show-title --custom-css " .. STYLE_CSS)
 -- Blur behind the strip (its layer namespace is hyprswitch's own).
-hl.layer_rule({ match = { namespace = "hyprswitch" }, blur = true, blur_popups = true })
+-- ignore_alpha: the layer is a transparent full-screen backdrop; blur only the bar.
+hl.layer_rule({ match = { namespace = "hyprswitch" }, blur = true, blur_popups = true, ignore_alpha = 0.5 })
 
 local function open_switcher()
   switcher_opening = true
