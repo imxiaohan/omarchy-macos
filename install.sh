@@ -8,12 +8,12 @@
 #   ./install.sh --uninstall  remove the keybinds and module (keeps the binary and CSS)
 #   ./install.sh --purge      --uninstall and also delete the binary, CSS and daemon state
 #
-# Safe to re-run. Omarchy only (Hyprland 0.56.x).
+# Safe to re-run. Omarchy only (Hyprland 0.57.x).
 set -euo pipefail
 
 REPO_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MODULE_SRC="$REPO_DIR/hypr/super-tab-switcher.lua"
-PATCH="$REPO_DIR/hyprswitch/hyprswitch-v5.0.0-hyprland-0.56.patch"
+PATCH="$REPO_DIR/hyprswitch/hyprswitch-v6.1.1-hyprland-0.57.patch"
 CSS_SRC="$REPO_DIR/hyprswitch/style.css"
 
 HYPR_DIR="$HOME/.config/hypr"
@@ -22,7 +22,7 @@ MODULE_DST="$HYPR_DIR/super-tab-switcher.lua"
 REQUIRE_LINE='require("hypr.super-tab-switcher")'
 CSS_DST="$HOME/.config/hyprswitch/style.css"
 BIN="$HOME/.local/bin/hyprswitch"
-UPSTREAM_TAG="v5.0.0"
+UPSTREAM_TAG="v6.1.1"
 RELEASE_URL="https://github.com/imxiaohan/omarchy-super-tab-switcher/releases/latest/download/hyprswitch"
 
 DO_BINARY=1 DO_BUILD=0 FORCE_CSS=0 MODE=install
@@ -89,8 +89,8 @@ HYPR_VER=${HYPR_TAG#v}
 HYPR_MAJOR=${HYPR_VER%%.*}; HYPR_MINOR=${HYPR_VER#*.}; HYPR_MINOR=${HYPR_MINOR%%.*}
 if [[ -z $HYPR_VER ]]; then
   warn "could not read the Hyprland version; continuing"
-elif (( HYPR_MAJOR > 0 || HYPR_MINOR >= 57 )); then
-  die "Hyprland $HYPR_VER detected: the patched hyprswitch 5.0.0 here targets 0.56.x. On >= 0.57 use the AUR package instead: omarchy pkg aur add hyprswitch"
+elif (( HYPR_MAJOR == 0 && HYPR_MINOR < 57 )); then
+  die "Hyprland $HYPR_VER detected: the patched hyprswitch 6.1.1 here targets 0.57.x. On 0.56.x check out the 0.56 tag of this repo instead"
 fi
 say "Hyprland $HYPR_VER, Omarchy detected"
 
@@ -120,7 +120,9 @@ download_binary() {
   say "downloading the prebuilt binary from GitHub Releases"
   curl -fsSL --retry 3 -o "$tmp" "$RELEASE_URL" || { rm -f "$tmp"; return 1; }
   chmod +x "$tmp"
-  "$tmp" --version >/dev/null 2>&1 || { rm -f "$tmp"; return 1; }
+  # A release older than the current patch set (e.g. the 0.56-era 5.0.0 build) is
+  # of no use here: fall through to building from source.
+  [[ $("$tmp" --version 2>/dev/null) == *"6.1.1"* ]] || { rm -f "$tmp"; return 1; }
   install -Dm755 "$tmp" "$BIN"
   rm -f "$tmp"
 }

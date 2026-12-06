@@ -1,10 +1,10 @@
 # Maintainer: imxiaohan
-# Patched hyprswitch 5.0.0 for Hyprland 0.56.x, as used by omarchy-super-tab-switcher.
-# Build: makepkg -si   (or: omarchy pkg aur add hyprswitch-0.56 once it is in the AUR)
-pkgname=hyprswitch-0.56
-pkgver=5.0.0
+# Patched hyprswitch 6.1.1 for Hyprland 0.57.x, as used by omarchy-super-tab-switcher.
+# Build: makepkg -si   (or: omarchy pkg aur add hyprswitch-0.57 once it is in the AUR)
+pkgname=hyprswitch-0.57
+pkgver=6.1.1
 pkgrel=1
-pkgdesc='hyprswitch 5.0.0 patched for Hyprland 0.56.x (window switcher used by omarchy-super-tab-switcher)'
+pkgdesc='hyprswitch 6.1.1 patched for Hyprland 0.57.x (window switcher used by omarchy-super-tab-switcher)'
 arch=('x86_64')
 url='https://github.com/imxiaohan/omarchy-super-tab-switcher'
 license=('MIT')
@@ -13,12 +13,12 @@ makedepends=('git' 'cargo' 'pkgconf')
 provides=('hyprswitch')
 conflicts=('hyprswitch')
 source=("git+https://github.com/egnrse/hyprswitch#tag=v$pkgver"
-        "hyprswitch-v5.0.0-hyprland-0.56.patch")
+        "hyprswitch-v6.1.1-hyprland-0.57.patch")
 sha256sums=('SKIP' 'SKIP')
 
 prepare() {
   cd "$srcdir/hyprswitch"
-  git apply "$srcdir/hyprswitch-v5.0.0-hyprland-0.56.patch"
+  git apply "$srcdir/hyprswitch-v6.1.1-hyprland-0.57.patch"
 }
 
 build() {

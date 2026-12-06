@@ -1,4 +1,4 @@
--- Super+Tab window switcher for Omarchy (Hyprland 0.56.x), built on hyprswitch.
+-- Super+Tab window switcher for Omarchy (Hyprland 0.57.x), built on hyprswitch.
 -- https://github.com/imxiaohan/omarchy-super-tab-switcher
 --
 -- Super+Tab opens ONE flat horizontal strip listing every window (all workspaces,
@@ -10,8 +10,9 @@
 -- Replaces Omarchy's SUPER + TAB = "Next workspace" / SUPER + SHIFT + TAB = "Previous".
 --
 -- Loaded from ~/.config/hypr/hyprland.lua with: require("hypr.super-tab-switcher")
--- Installed by install.sh. Uses the patched hyprswitch 5.0.0 in ~/.local/bin
--- (AUR 6.x needs Hyprland >= 0.57, and stock 5.0.0 has bugs -- see hyprswitch/).
+-- Installed by install.sh. Uses the patched hyprswitch 6.1.1 in ~/.local/bin
+-- (upstream 6.1.1 never wired `gui --submap` into its CLI -- see the
+-- hyprland-0.57 branch of hyprswitch-hyprland-0.56/ for the patch set).
 
 local HOME = os.getenv("HOME") or ""
 local HYPRSWITCH = HOME .. "/.local/bin/hyprswitch"
