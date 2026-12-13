@@ -1,12 +1,12 @@
 # Maintainer: imxiaohan
-# Patched hyprswitch 6.1.1 for Hyprland 0.57.x, as used by omarchy-super-tab-switcher.
+# Patched hyprswitch 6.1.1 for Hyprland 0.57.x, as used by omarchy-macos.
 # Build: makepkg -si   (or: omarchy pkg aur add hyprswitch-0.57 once it is in the AUR)
 pkgname=hyprswitch-0.57
 pkgver=6.1.1
 pkgrel=1
-pkgdesc='hyprswitch 6.1.1 patched for Hyprland 0.57.x (window switcher used by omarchy-super-tab-switcher)'
+pkgdesc='hyprswitch 6.1.1 patched for Hyprland 0.57.x (window switcher used by omarchy-macos)'
 arch=('x86_64')
-url='https://github.com/imxiaohan/omarchy-super-tab-switcher'
+url='https://github.com/imxiaohan/omarchy-macos'
 license=('MIT')
 depends=('gcc-libs' 'glibc' 'gtk4' 'gtk4-layer-shell')
 makedepends=('git' 'cargo' 'pkgconf')
