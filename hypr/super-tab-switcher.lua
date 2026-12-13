@@ -1,5 +1,5 @@
 -- Super+Tab window switcher for Omarchy (Hyprland 0.57.x), built on hyprswitch.
--- https://github.com/imxiaohan/omarchy-super-tab-switcher
+-- https://github.com/imxiaohan/omarchy-macos
 --
 -- Super+Tab opens ONE flat horizontal strip listing every window (all workspaces,
 -- no per-desktop grouping) in DESKTOP ORDER: current workspace first, then
@@ -11,8 +11,8 @@
 --
 -- Loaded from ~/.config/hypr/hyprland.lua with: require("hypr.super-tab-switcher")
 -- Installed by install.sh. Uses the patched hyprswitch 6.1.1 in ~/.local/bin
--- (upstream 6.1.1 never wired `gui --submap` into its CLI -- see the
--- hyprland-0.57 branch of hyprswitch-hyprland-0.56/ for the patch set).
+-- (upstream 6.1.1 never wired `gui --submap` into its CLI -- the patch set is
+-- hyprswitch/hyprswitch-v6.1.1-hyprland-0.57.patch in the repository).
 
 local HOME = os.getenv("HOME") or ""
 local HYPRSWITCH = HOME .. "/.local/bin/hyprswitch"
