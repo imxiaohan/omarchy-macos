@@ -1,0 +1,73 @@
+-- Change the default Omarchy look'n'feel.
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
+
+-- https://wiki.hypr.land/Configuring/Basics/Variables/#general
+-- hl.config({
+--   general = {
+--     -- No gaps between windows or borders.
+--     gaps_in = 0,
+--     gaps_out = 0,
+--     border_size = 0,
+--
+--     -- Change to niri-like side-scrolling layout.
+--     layout = "scrolling",
+--   },
+-- })
+
+-- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
+-- hl.config({
+--   decoration = {
+--     -- Use round window corners.
+--     rounding = 8,
+--
+--     -- Dim unfocused windows (0.0 = no dim, 1.0 = fully dimmed).
+--     dim_inactive = true,
+--     dim_strength = 0.15,
+--   },
+-- })
+
+-- https://wiki.hypr.land/Configuring/Basics/Variables/#animations
+-- hl.config({
+--   animations = {
+--     -- Disable all animations.
+--     enabled = false,
+--   },
+-- })
+
+-- https://wiki.hypr.land/Configuring/Basics/Variables/#layout
+-- hl.config({
+--   layout = {
+--     -- Avoid overly wide single-window layouts on wide screens.
+--     single_window_aspect_ratio = { 1, 1 },
+--   },
+-- })
+
+-- https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/
+-- hl.config({
+--   scrolling = {
+--     -- See only one column per screen instead of two.
+--     column_width = 0.97,
+--   },
+-- })
+
+-- Workspace switching animation. Omarchy disables it for instant keyboard
+-- switching, but that also makes the touchpad workspace swipe snap the rest of
+-- the way on release instead of gliding. 200 ms ease-out keeps it snappy.
+-- (Applies to Super+Tab / Super+<number> too; delete to restore instant.)
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "easeOutQuint" })
+
+-- Frosted-glass blur behind the fullscreen Apps launcher.
+hl.layer_rule({ match = { namespace = "^omarchy-dock-apps$" }, blur = true, blur_popups = true })
+
+-- Make the focused window unmistakable: dim everything that isn't focused.
+-- Omarchy only signals focus with the border color; this adds a clear contrast.
+hl.config({
+  decoration = {
+    dim_inactive = true,
+    dim_strength = 0.25,
+  },
+})

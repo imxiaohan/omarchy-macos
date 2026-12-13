@@ -1,0 +1,9 @@
+# 启用雾凇拼音（rime-ice-pinyin-git 安装在 /usr/share/rime-data）
+patch:
+  __include: rime_ice_suggestion:/
+  menu/page_size: 7        # 每页候选词数量
+
+  # 中/英只用 Caps Lock（fcitx5 层，Zenkaku_Hankaku）切换；屏蔽 Rime 内部的 Shift 切换，
+  # 避免出现「英文键盘 / Rime 英文模式 / Rime 中文模式」三种状态。Shift 现在只用于大写字母。
+  ascii_composer/switch_key/Shift_L: noop
+  ascii_composer/switch_key/Shift_R: noop

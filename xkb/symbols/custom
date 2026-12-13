@@ -1,0 +1,11 @@
+// macOS-style Caps Lock: plain press toggles Chinese/English via Fcitx5
+// TriggerKeys (Zenkaku_Hankaku) without toggling Lock; Shift + Caps Lock
+// toggles real Caps Lock.
+partial modifier_keys
+xkb_symbols "caps_im" {
+  replace key <CAPS> {
+    type[Group1] = "TWO_LEVEL",
+    symbols[Group1] = [ Zenkaku_Hankaku, Caps_Lock ],
+    actions[Group1] = [ NoAction(), LockMods(modifiers = Lock) ]
+  };
+};

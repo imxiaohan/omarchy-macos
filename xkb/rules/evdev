@@ -1,0 +1,4 @@
+! option = symbols
+  custom:caps_im = +custom(caps_im)
+
+! include /etc/xkb/rules/evdev

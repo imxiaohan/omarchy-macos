@@ -1,0 +1,14 @@
+[font]
+heading = 18
+# OSD (volume/brightness toast) text and icon. Shared tokens: `title` also
+# sizes panel/notification/menu titles; `display-large` also sizes the large
+# glyphs in clipboard/emoji pickers and the media widget.
+title = 16
+display-large = 30
+# Small secondary text: bar tooltips, panel descriptions, tray, toasts, menu
+# sub-text (derived value at base-size 16 would be 15).
+body-small = 11
+# Smallest text: bar "EN" layout label, panel section headers, dropdown and
+# toggle descriptions (derived value at base-size 16 would be 13).
+caption = 14
+base-size = 14
