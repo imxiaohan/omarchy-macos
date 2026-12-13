@@ -276,6 +276,7 @@ build_binary() {
   rm -rf "$src"
 }
 
+STAGED=""
 download_binary() {
   local arch tmp
   arch=$(uname -m)
@@ -286,9 +287,11 @@ download_binary() {
   chmod +x "$tmp"
   # A release built from another patch set (or another hyprswitch version) is of no use here.
   [[ $(binary_version "$tmp") == *"6.1.1"* ]] || { rm -f "$tmp"; return 1; }
-  install -Dm755 "$tmp" "$BIN"
-  rm -f "$tmp"
+  STAGED=$tmp
 }
+
+# Keep the binary being replaced next to the config backups.
+backup_binary() { [[ -f $BIN ]] || return 0; backup ".local/bin/hyprswitch"; }
 
 install_binary() {
   local before after patch_hash recorded installed
@@ -297,18 +300,18 @@ install_binary() {
   installed=$(binary_version "$BIN")
   before=$(md5sum "$BIN" 2>/dev/null | cut -d' ' -f1 || true)
   if (( DO_BUILD )); then
-    build_binary
+    backup_binary; build_binary
   elif [[ $installed == *6.1.1* && $recorded == "$patch_hash" ]]; then
     say "binary up to date: $BIN (hyprswitch 6.1.1, patch $patch_hash)"
     return
   elif download_binary; then
-    :
+    backup_binary; install -Dm755 "$STAGED" "$BIN"; rm -f "$STAGED"
   elif [[ $installed == *6.1.1* ]]; then
     warn "no prebuilt binary for the current patch -- keeping the installed 6.1.1 (run with --build to compile it)"
     return
   else
     warn "no prebuilt binary for this machine -- building from source (needs rust + gtk4)"
-    build_binary
+    backup_binary; build_binary
   fi
   mkdir -p "$STATE_DIR"; echo "$patch_hash" > "$STATE_DIR/binary"
   after=$(md5sum "$BIN" | cut -d' ' -f1)
